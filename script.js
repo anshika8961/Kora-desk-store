@@ -9,7 +9,7 @@ function makeCardArt(bg, accent, label, shape) {
     pouch: `<rect x="115" y="66" width="170" height="106" rx="16" fill="${accent}"/><line x1="115" y1="104" x2="285" y2="104" stroke="#f7f5f0" stroke-width="3"/><circle cx="200" cy="104" r="6" fill="#e6b86a"/>`
   };
   const ns = "http://" + "www." + "w3.org" + "/2000/svg";
-  const svg = `<svg xmlns="${ns}" viewBox="0 0 400 220"><rect width="400" height="220" fill="${bg}"/>${icons[shape] || icons.tray}<text x="200" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" fill="${accent}" opacity="0.85">${label.toUpperCase()}</text></svg>`;
+  const svg = `<svg xmlns="${ns}" width="400" height="220" viewBox="0 0 400 220"><rect width="400" height="220" fill="${bg}"/>${icons[shape] || icons.tray}<text x="200" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" fill="${accent}" opacity="0.85">${label.toUpperCase()}</text></svg>`;
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
