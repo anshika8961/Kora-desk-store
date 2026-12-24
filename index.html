@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kora Desk — Minimal Workspace Essentials</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="#" class="logo">Kora<span>Desk</span></a>
+    <nav class="nav-links">
+      <a href="#products">Shop</a>
+      <a href="#promo">Offers</a>
+      <a href="#newsletter">Updates</a>
+    </nav>
+    <div class="nav-actions">
+      <input type="search" id="searchInput" placeholder="Search gear..." aria-label="Search products" />
+      <button id="cartToggleBtn" class="cart-btn" aria-label="Open shopping cart">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">New Winter Drop</p>
+        <h1>Calm tools for focused study and work.</h1>
+        <p class="hero-sub">Thoughtfully sized lamps, mats, and organizers built for compact desks.</p>
+        <a href="#products" class="primary-btn">Explore Collection</a>
+      </div>
+      <div class="hero-visual">
+        <img src="https://unsplash.com" alt="Minimalist desk setup with laptop and lamp" />
+      </div>
+    </section>
+
+    <section id="products" class="products-section">
+      <div class="section-header">
+        <h2>Featured Essentials</h2>
+        <div class="filter-bar" role="group" aria-label="Filter products by category">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="lighting">Lighting</button>
+          <button class="filter-btn" data-category="mats">Desk Mats</button>
+          <button class="filter-btn" data-category="storage">Storage</button>
+        </div>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section id="promo" class="promo-banner">
+      <div>
+        <p class="eyebrow">Student Bundle</p>
+        <h2>Save ₹600 when you pair any lamp with a wool desk mat.</h2>
+        <p>Applied automatically at checkout on orders above ₹2,000.</p>
+      </div>
+      <a href="#products" class="secondary-btn">Shop the Bundle</a>
+    </section>
+
+    <section id="newsletter" class="newsletter-section">
+      <h2>Get early access to small-batch drops</h2>
+      <p>One short email a month. No spam.</p>
+      <form id="newsletterForm" class="newsletter-form" novalidate>
+        <input type="email" id="emailInput" placeholder="you@example.com" required />
+        <button type="submit" class="primary-btn">Subscribe</button>
+      </form>
+      <p id="newsletterMsg" class="form-msg" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Kora Desk. All rights reserved.</p>
+  </footer>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button id="closeCartBtn" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button id="checkoutBtn" class="primary-btn full-width">Place Demo Order</button>
+      <p id="checkoutMsg" class="form-msg" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="icon-btn modal-close" aria-label="Close preview">✕</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-body">
+        <p id="modalCategory" class="eyebrow"></p>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <p id="modalPrice" class="price"></p>
+        <button id="modalAddBtn" class="primary-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+  <script src="script.js"></script>
+</body>
+</html>
