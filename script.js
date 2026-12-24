@@ -1,3 +1,20 @@
+function makeCardArt(bg, accent, label, shape) {
+  const icons = {
+    hero: `<rect x="115" y="135" width="370" height="14" rx="7" fill="${accent}" opacity="0.22"/><rect x="195" y="62" width="180" height="75" rx="8" fill="${accent}"/><rect x="205" y="72" width="160" height="55" rx="4" fill="#f7f5f0"/><path d="M415 135 V72 Q415 48 388 48" stroke="${accent}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="384" cy="54" r="10" fill="#e6b86a"/>`,
+    lamp: `<rect x="155" y="155" width="90" height="12" rx="6" fill="${accent}"/><path d="M200 155 V78 Q200 52 168 52" stroke="${accent}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M148 56 H188 L178 74 H158 Z" fill="#d9a452"/>`,
+    mat: `<rect x="75" y="65" width="250" height="105" rx="14" fill="${accent}" opacity="0.88"/><rect x="92" y="80" width="216" height="75" rx="9" fill="none" stroke="#f7f5f0" stroke-dasharray="6 5" stroke-width="2"/><circle cx="272" cy="118" r="14" fill="#f7f5f0" opacity="0.85"/>`,
+    tray: `<rect x="95" y="82" width="210" height="74" rx="18" fill="${accent}"/><rect x="110" y="95" width="118" height="48" rx="10" fill="#f7f5f0" opacity="0.35"/><rect x="238" y="95" width="52" height="48" rx="10" fill="#f7f5f0" opacity="0.35"/>`,
+    bar: `<rect x="95" y="96" width="210" height="18" rx="9" fill="${accent}"/><rect x="184" y="76" width="32" height="22" rx="4" fill="${accent}" opacity="0.7"/><polygon points="110,114 290,114 325,168 75,168" fill="#e6b86a" opacity="0.28"/>`,
+    coaster: `<circle cx="165" cy="116" r="42" fill="${accent}" opacity="0.9"/><circle cx="230" cy="116" r="42" fill="#b88456" opacity="0.9"/><circle cx="230" cy="116" r="32" fill="none" stroke="#f7f5f0" stroke-width="2" opacity="0.6"/>`,
+    pouch: `<rect x="115" y="66" width="170" height="106" rx="16" fill="${accent}"/><line x1="115" y1="104" x2="285" y2="104" stroke="#f7f5f0" stroke-width="3"/><circle cx="200" cy="104" r="6" fill="#e6b86a"/>`
+  };
+  const ns = "http://" + "www." + "w3.org" + "/2000/svg";
+  const svg = `<svg xmlns="${ns}" viewBox="0 0 400 220"><rect width="400" height="220" fill="${bg}"/>${icons[shape] || icons.tray}<text x="200" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" fill="${accent}" opacity="0.85">${label.toUpperCase()}</text></svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+document.getElementById("heroImg").src = makeCardArt("#e8e2d5", "#2d5a4c", "Kora Desk Studio", "hero");
+
 const products = [
   {
     id: 1,
@@ -5,7 +22,7 @@ const products = [
     category: "lighting",
     price: 1899,
     desc: "Warm dimmable LED bar with a weighted matte base for late-night reading.",
-    image: "https://unsplash.com"
+    image: makeCardArt("#efe9dc", "#2d5a4c", "Lighting", "lamp")
   },
   {
     id: 2,
@@ -13,7 +30,7 @@ const products = [
     category: "mats",
     price: 999,
     desc: "Soft 3 mm charcoal wool pad that cushions wrists and keeps mice tracking smoothly.",
-    image: "https://unsplash.com"
+    image: makeCardArt("#e5e7e3", "#38443e", "Desk Mats", "mat")
   },
   {
     id: 3,
@@ -21,7 +38,7 @@ const products = [
     category: "storage",
     price: 649,
     desc: "Carved solid oak catchall tray for pens, flash drives, and earbuds.",
-    image: "https://unsplash.com"
+    image: makeCardArt("#efe6da", "#7c5838", "Storage", "tray")
   },
   {
     id: 4,
@@ -29,7 +46,7 @@ const products = [
     category: "lighting",
     price: 1599,
     desc: "Zero-glare asymmetric lamp that rests neatly along the top edge of any laptop or monitor.",
-    image: "https://unsplash.com"
+    image: makeCardArt("#e6ece9", "#24473c", "Lighting", "bar")
   },
   {
     id: 5,
@@ -37,7 +54,7 @@ const products = [
     category: "mats",
     price: 399,
     desc: "Water-resistant natural cork pads sized for mugs and insulated tumblers.",
-    image: "https://unsplash.com"
+    image: makeCardArt("#f0e7db", "#8c6239", "Desk Mats", "coaster")
   },
   {
     id: 6,
@@ -45,7 +62,7 @@ const products = [
     category: "storage",
     price: 799,
     desc: "Elastic mesh pockets keep chargers, adapters, and dongles untangled in a backpack.",
-    image: "https://unsplash.com"
+    image: makeCardArt("#e7e9ec", "#2f3d4c", "Storage", "pouch")
   }
 ];
 
